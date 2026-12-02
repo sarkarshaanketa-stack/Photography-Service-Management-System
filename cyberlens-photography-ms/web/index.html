@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CYBERLENS PSMS // Web Edition</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <h1>CYBERLENS // PSMS WEB EDITION</h1>
+        <p id="sessionBanner">OFFLINE LOCALSTORAGE PROTOTYPE // ROLE-BASED ACCESS</p>
+      </div>
+      <div class="toolbar">
+        <button id="logoutBtn" class="btn btn-danger hidden">LOGOUT</button>
+      </div>
+    </header>
+
+    <!-- AUTH VIEW -->
+    <section id="authSection" class="auth-wrap">
+      <div class="panel">
+        <div class="nav-tabs" style="margin-bottom: 14px;">
+          <button class="tab-btn active" id="showLoginTabBtn" type="button">SIGN IN</button>
+          <button class="tab-btn" id="showRegisterTabBtn" type="button">CLIENT REGISTER</button>
+        </div>
+
+        <form id="loginForm">
+          <div class="form-grid" style="grid-template-columns: 1fr;">
+            <div class="field">
+              <label for="loginRole">Role</label>
+              <select id="loginRole">
+                <option value="Admin">Admin</option>
+                <option value="Client">Client</option>
+                <option value="Photographer">Photographer</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="loginUser">Username</label>
+              <input id="loginUser" required />
+            </div>
+            <div class="field">
+              <label for="loginPass">Password</label>
+              <input id="loginPass" type="password" required />
+            </div>
+          </div>
+          <p id="loginError" class="error-msg"></p>
+          <button type="submit" class="btn btn-magenta" style="width: 100%; margin-top: 10px;">AUTHENTICATE</button>
+          <div class="demo-box">
+            <strong>Demo Accounts:</strong><br />
+            Admin: <code>admin</code> / <code>admin123</code><br />
+            Client: <code>client1</code> / <code>client123</code><br />
+            Photographer: <code>photo1</code> / <code>photo123</code>
+          </div>
+        </form>
+
+        <form id="registerForm" class="hidden">
+          <div class="form-grid" style="grid-template-columns: 1fr;">
+            <div class="field">
+              <label for="regName">Full Name *</label>
+              <input id="regName" required />
+            </div>
+            <div class="field">
+              <label for="regEmail">Email *</label>
+              <input id="regEmail" type="email" required />
+            </div>
+            <div class="field">
+              <label for="regPhone">Phone</label>
+              <input id="regPhone" />
+            </div>
+            <div class="field">
+              <label for="regAddress">Address</label>
+              <input id="regAddress" />
+            </div>
+            <div class="field">
+              <label for="regUser">Username (min 3 chars) *</label>
+              <input id="regUser" required />
+            </div>
+            <div class="field">
+              <label for="regPass">Password (min 4 chars) *</label>
+              <input id="regPass" type="password" required />
+            </div>
+          </div>
+          <p id="registerError" class="error-msg"></p>
+          <button type="submit" class="btn" style="width: 100%; margin-top: 10px;">CREATE ACCOUNT &amp; SIGN IN</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- MAIN PORTAL -->
+    <main id="portalSection" class="hidden">
+      <nav id="roleNav" class="nav-tabs"></nav>
+      <div id="portalContent"></div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
